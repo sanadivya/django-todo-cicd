@@ -12,7 +12,7 @@ spec:
 
   - name: todo-app
 
-    image: trainwithshubham/django-todo:latest
+    image: 010419734366.dkr.ecr.ap-southeast-2.amazonaws.com/django-todo:v1
 
     ports:
 
