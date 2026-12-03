@@ -1,0 +1,7 @@
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: django-todo-sa
+  namespace: django-todo
+  annotations:
+    eks.amazonaws.com/role-arn: arn:aws:iam::010419734366:role/DjangoTodoSecretsRole

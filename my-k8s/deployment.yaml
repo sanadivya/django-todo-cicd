@@ -1,0 +1,34 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: django-todo
+  namespace: django-todo
+spec:
+  replicas: 1
+  strategy:
+    type: Recreate
+  selector:
+    matchLabels:
+      app: django-todo
+  template:
+    metadata:
+      labels:
+        app: django-todo
+    spec:
+      serviceAccountName: django-todo-sa
+      containers:
+        - name: django-todo
+          image: 010419734366.dkr.ecr.ap-southeast-2.amazonaws.com/django-todo:v2
+          imagePullPolicy: Always
+          ports:
+            - containerPort: 8000
+          command: ["sh", "-c"]
+          args:
+            - python manage.py migrate && exec python manage.py runserver 0.0.0.0:8000
+          volumeMounts:
+            - name: django-storage
+              mountPath: /var/lib/django
+      volumes:
+        - name: django-storage
+          persistentVolumeClaim:
+            claimName: django-todo-pvc
